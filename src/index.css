@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
-body{
-    font-family: "poppins" , sans-serif;
-
+body {
+  margin: 0;
 }
-h1, h2{
-    font-family: "roboto", sans-serif;
+
+.gradient {
+  background: linear-gradient(-45deg, #302b63, #00bf8f, #1cd8d2);
 }
