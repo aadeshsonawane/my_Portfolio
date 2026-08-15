@@ -1,9 +1,8 @@
-// import React from 'react'
-
-const OverlayMenu = () => {
-  return (
-    <div>OverlayMenu</div>
-  )
+export default function OverlayMenu ({isOpen , onClose}) {
+    if(!isOpen) return null;
+    return(
+        <div className="fixed inset-0 bg-black bg-opacity-50 z-40">
+            
+        </div>
+    )
 }
-
-export default OverlayMenu
