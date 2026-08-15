@@ -1,5 +1,5 @@
 import OverLayMenu from "./OverlayMenu";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FiMenu } from "react-icons/fi";
 import { FaAccusoft } from "react-icons/fa";
 
@@ -7,7 +7,64 @@ const Navbar = () => {
 
 const [menuOpen, setMenuOpen] = useState(false);
 const [visible, setVisible] = useState(true);
+const [forceVisible, setForceVisible] = useState(false);
 
+const LastScrollY = useRef(0);
+const TimerId = useRef(null)
+
+useEffect(() => {
+  const homeSection = document.querySelector("#home");
+  const observer = new IntersectionObserver(([entry]) => {
+    
+    if (entry.isIntersecting){
+      setForceVisible(true);
+      setVisible(true);
+      if (TimerId.current) clearTimeout(TimerId.current);
+    }
+    else {
+      setForceVisible(false);
+    }
+
+  }, { threshold: 0.1,})
+
+  if (homeSection) observer.observe(homeSection);
+  return () => {
+    if (homeSection) observer.disconnect();
+  }
+}, []);
+
+useEffect(() => {
+  const handleScroll = () => {
+    const currentScrollY = window.scrollY;
+
+    if (currentScrollY <= 100 || forceVisible) {
+      setVisible(true);
+      if (TimerId.current) clearTimeout(TimerId.current);
+      LastScrollY.current = currentScrollY;
+      return;
+    }
+
+    if (currentScrollY > LastScrollY.current) {
+      setVisible(false);
+    } else {
+      setVisible(true);
+    } 
+    if(TimerId.current) clearTimeout(TimerId.current);
+    TimerId.current = setTimeout(() => {
+      if (window.scrollY > 100) {
+        setVisible(false);
+      }
+    }, 2000);
+      LastScrollY.current = currentScrollY;
+  };
+
+  window.addEventListener("scroll", handleScroll);
+
+  return () => {
+    window.removeEventListener("scroll", handleScroll);
+    if (TimerId.current) clearTimeout(TimerId.current);
+  };
+}, [forceVisible]);
 
   return (
     <>

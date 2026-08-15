@@ -16,7 +16,7 @@ function App() {
 
   return (
     <div className='gradient relative min-h-screen text-white'>
-      <ParticlesBackground/>
+      {/* <ParticlesBackground/> */}
       <CustomeCurser/>
       <Navbar/>
       <Home/>
