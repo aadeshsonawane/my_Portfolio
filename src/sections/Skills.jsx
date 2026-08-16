@@ -11,14 +11,16 @@ import {
   FaGitAlt, 
   FaFigma, 
   FaCode,
-  FaVuejs 
+  FaVuejs,
+  FaPython 
 } from "react-icons/fa";
 import { 
   SiExpress, 
   SiMongodb, 
   SiTailwindcss, 
   SiTypescript, 
-  SiPostman 
+  SiPostman,
+  SiC 
 } from "react-icons/si";
 import { VscVscode } from "react-icons/vsc";
 import { HiSparkles } from "react-icons/hi";
@@ -28,11 +30,13 @@ const Skills = () => {
     { name: "React.js", icon: <FaReact className="text-3xl text-cyan-400" />, glow: "from-cyan-500/20 via-cyan-400/10 to-transparent", border: "hover:border-cyan-400/60" },
     { name: "Vue.js", icon: <FaVuejs className="text-3xl text-emerald-400" />, glow: "from-emerald-500/20 via-emerald-400/10 to-transparent", border: "hover:border-emerald-400/60" },
     { name: "JavaScript", icon: <FaJs className="text-3xl text-yellow-400" />, glow: "from-yellow-500/20 via-yellow-400/10 to-transparent", border: "hover:border-yellow-400/60" },
+    { name: "Python", icon: <FaPython className="text-3xl text-yellow-400" />, glow: "from-blue-500/20 via-yellow-400/10 to-transparent", border: "hover:border-yellow-400/60" },
+    { name: "C Language", icon: <SiC className="text-3xl text-blue-400" />, glow: "from-blue-600/20 via-cyan-400/10 to-transparent", border: "hover:border-blue-400/60" },
     { name: "Tailwind CSS", icon: <SiTailwindcss className="text-3xl text-teal-400" />, glow: "from-teal-500/20 via-teal-400/10 to-transparent", border: "hover:border-teal-400/60" },
+    { name: "TypeScript", icon: <SiTypescript className="text-3xl text-blue-400" />, glow: "from-blue-500/20 via-blue-400/10 to-transparent", border: "hover:border-blue-400/60" },
     { name: "HTML5", icon: <FaHtml5 className="text-3xl text-orange-500" />, glow: "from-orange-500/20 via-orange-400/10 to-transparent", border: "hover:border-orange-500/60" },
     { name: "CSS3", icon: <FaCss3Alt className="text-3xl text-blue-500" />, glow: "from-blue-500/20 via-blue-400/10 to-transparent", border: "hover:border-blue-500/60" },
     { name: "Bootstrap", icon: <FaBootstrap className="text-3xl text-purple-500" />, glow: "from-purple-500/20 via-purple-400/10 to-transparent", border: "hover:border-purple-500/60" },
-    { name: "TypeScript", icon: <SiTypescript className="text-3xl text-blue-400" />, glow: "from-blue-500/20 via-blue-400/10 to-transparent", border: "hover:border-blue-400/60" },
   ];
 
   const backendToolsSkills = [

@@ -44,12 +44,10 @@ const IntroAnimation = ({ onFinish }) => {
             transition: { duration: 0.75, ease: [0.76, 0, 0.24, 1] },
           }}
         >
-          {/* Subtle Ambient Backlight */}
           <div className="absolute w-72 h-72 rounded-full bg-gradient-to-r from-cyan-500/15 to-teal-500/10 blur-[120px] pointer-events-none"></div>
 
           <div className="relative z-10 flex flex-col items-center justify-center text-center px-4">
             
-            {/* Minimal Rocket Indicator */}
             <motion.div
               className="mb-4 flex items-center justify-center"
               animate={
@@ -68,7 +66,6 @@ const IntroAnimation = ({ onFinish }) => {
               </div>
             </motion.div>
 
-            {/* Clean Animated Greeting Text */}
             <div className="h-16 flex items-center justify-center">
               <AnimatePresence mode="wait">
                 <motion.h1
@@ -87,7 +84,6 @@ const IntroAnimation = ({ onFinish }) => {
               </AnimatePresence>
             </div>
 
-            {/* Minimal Loading Line */}
             <div className="mt-6 w-36 h-[2px] bg-white/10 rounded-full overflow-hidden">
               <motion.div
                 className="h-full bg-gradient-to-r from-cyan-400 to-[#00bf8f]"
@@ -96,7 +92,6 @@ const IntroAnimation = ({ onFinish }) => {
                 transition={{ duration: 0.3, ease: "easeInOut" }}
               />
             </div>
-
           </div>
         </motion.div>
       )}

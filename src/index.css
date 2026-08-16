@@ -8,7 +8,6 @@ body {
   background: linear-gradient(-45deg, #302b63, #00bf8f, #1cd8d2);
 }
 
-/* Infinite Marquee Animations for Skills */
 @keyframes marquee-forward {
   0% {
     transform: translateX(0);
@@ -44,9 +43,9 @@ body {
   animation-play-state: paused;
 }
 
-/* Hide default cursor on desktop to let Rocket Cursor fly cleanly */
+/* 
 @media (hover: hover) and (pointer: fine) {
   body, button, a, input, textarea, select {
     cursor: none !important;
   }
-}
+} */

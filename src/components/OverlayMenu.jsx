@@ -23,7 +23,7 @@ export default function OverlayMenu ({isOpen , onClose}) {
                   </button>
                     <ul className="space-y-6 text-center">
                       {[
-                        "Home","About","Skills","Projects","Contact",
+                        "Home","About","Skills","Experience","Projects","Contact",
                       ].map((item, index)=>(
                         <motion.li
                         key={item}

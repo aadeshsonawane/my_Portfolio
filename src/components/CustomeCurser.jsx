@@ -8,7 +8,6 @@ const CustomeCurser = () => {
   const cursorRef = useRef(null);
   const canvasRef = useRef(null);
 
-  // Position tracking refs for 60fps smooth animation
   const mousePos = useRef({ x: -100, y: -100 });
   const rocketPos = useRef({ x: -100, y: -100 });
   const rocketAngle = useRef(0);
@@ -16,14 +15,12 @@ const CustomeCurser = () => {
   const animFrameId = useRef(null);
 
   useEffect(() => {
-    // Only run on devices that support hover (desktop mouse)
     if (window.matchMedia("(pointer: coarse)").matches) return;
 
     const handleMouseMove = (e) => {
       if (!isVisible) setIsVisible(true);
       mousePos.current = { x: e.clientX, y: e.clientY };
 
-      // Generate rocket exhaust thruster particles
       if (canvasRef.current) {
         for (let i = 0; i < 2; i++) {
           particles.current.push({
@@ -44,7 +41,6 @@ const CustomeCurser = () => {
     const handleMouseLeave = () => setIsVisible(false);
     const handleMouseEnter = () => setIsVisible(true);
 
-    // Detect clickable elements for hover states
     const handleElementHover = (e) => {
       const target = e.target;
       const isClickable =
@@ -65,7 +61,6 @@ const CustomeCurser = () => {
     document.addEventListener("mouseenter", handleMouseEnter);
     document.addEventListener("mouseover", handleElementHover);
 
-    // Canvas resize
     const resizeCanvas = () => {
       if (canvasRef.current) {
         canvasRef.current.width = window.innerWidth;
@@ -75,9 +70,7 @@ const CustomeCurser = () => {
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
 
-    // Continuous Animation Loop (Smooth Lerp + Exhaust Particles)
     const animate = () => {
-      // Smooth linear interpolation (Lerp)
       const dx = mousePos.current.x - rocketPos.current.x;
       const dy = mousePos.current.y - rocketPos.current.y;
       const distance = Math.hypot(dx, dy);
@@ -85,22 +78,17 @@ const CustomeCurser = () => {
       rocketPos.current.x += dx * 0.22;
       rocketPos.current.y += dy * 0.22;
 
-      // Update rocket flight angle when moving
       if (distance > 1.5) {
         const targetAngle = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
-        // Smooth rotation
         let angleDiff = targetAngle - rocketAngle.current;
         while (angleDiff < -180) angleDiff += 360;
         while (angleDiff > 180) angleDiff -= 360;
         rocketAngle.current += angleDiff * 0.25;
       }
 
-      // Update Cursor Element Position & Rotation
       if (cursorRef.current) {
         cursorRef.current.style.transform = `translate3d(${rocketPos.current.x}px, ${rocketPos.current.y}px, 0) translate(-50%, -50%) rotate(${rocketAngle.current}deg) scale(${isClicked ? 0.85 : isHovered ? 1.3 : 1})`;
       }
-
-      // Draw exhaust smoke & flame particles on canvas
       if (canvasRef.current) {
         const ctx = canvasRef.current.getContext("2d");
         ctx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
@@ -145,13 +133,10 @@ const CustomeCurser = () => {
 
   return (
     <>
-      {/* Particle Canvas for Rocket Exhaust Thruster Trail */}
       <canvas
         ref={canvasRef}
         className="fixed inset-0 pointer-events-none z-[99998] w-full h-full"
       />
-
-      {/* Main Flying Rocket Cursor */}
       <div
         ref={cursorRef}
         className={`fixed top-0 left-0 pointer-events-none z-[99999] transition-opacity duration-300 ${

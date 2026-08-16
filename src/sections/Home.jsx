@@ -127,7 +127,6 @@ export default function Home() {
                   </motion.div>
                 </motion.div>
 
-                {/* Social Icons */}
                 <div className="mt-8 flex items-center gap-5 text-2xl justify-center lg:justify-start">
                   {social.map((item, idx) => (
                     <motion.a
@@ -148,10 +147,8 @@ export default function Home() {
               </div>  
             </div>
 
-            {/* Right Avatar Column with Floating Movement */}
             <div className="flex items-center justify-center lg:justify-start relative lg:-ml-6 xl:-ml-12">
               <div className="relative w-72 h-72 sm:w-96 sm:h-96 md:w-[440px] md:h-[440px] lg:w-[480px] lg:h-[480px] xl:w-[520px] xl:h-[520px] flex items-center justify-center">
-                {/* Glow ring behind avatar */}
                 <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-cyan-500/25 via-purple-500/20 to-pink-500/25 blur-3xl animate-pulse"></div>
 
                 <motion.img
