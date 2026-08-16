@@ -2,7 +2,7 @@ import React, { useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { FaReact, FaNodeJs, FaAward, FaLayerGroup, FaBolt, FaArrowRight } from "react-icons/fa";
 import { HiSparkles } from "react-icons/hi";
-import avatar from "/Avatar.png";
+import avatar from "/myPhoto.png";
 
 const About = () => {
   const cardRef = useRef(null);
@@ -129,7 +129,7 @@ const About = () => {
                       <p className="text-xs text-cyan-400 font-medium">Full Stack Developer</p>
                     </div>
                   </div>
-                </div>
+                </div>   
 
                 <div
                   style={{ transform: "translateZ(45px)" }}
@@ -137,7 +137,7 @@ const About = () => {
                 >
                   <FaReact className="text-2xl text-cyan-400 animate-spin" style={{ animationDuration: '10s' }} />
                 </div>
-
+  
                 <div
                   style={{ transform: "translateZ(40px)" }}
                   className="absolute -bottom-3 -left-3 z-30 p-3 rounded-2xl bg-slate-900/90 border border-teal-400/40 backdrop-blur-md shadow-[0_10px_25px_rgba(0,0,0,0.6),0_0_15px_rgba(0,191,143,0.4)]"
