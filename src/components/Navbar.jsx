@@ -1,6 +1,6 @@
 import OverLayMenu from "./OverlayMenu";
 import { useEffect, useRef, useState } from "react";
-import { FiMenu } from "react-icons/fi";
+import { BsRocket } from "react-icons/bs";
 import { FaAccusoft } from "react-icons/fa";
 
 const Navbar = () => {
@@ -78,7 +78,7 @@ useEffect(() => {
           <button 
           className="text-white text-3xl focus:outline-none cursor-pointer"
           onClick={() => setMenuOpen(true)}>
-            <FiMenu />
+            <BsRocket />
           </button>
         </div>
 

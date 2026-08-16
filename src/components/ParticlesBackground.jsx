@@ -11,8 +11,13 @@ export default function ParticlesBackground() {
     const ctx = canvas.getContext("2d");
 
     let particles = [];
-    const particleCount = 100;
-    const colors= ["rgba(255, 255, 255, 0.7)"];
+    const particleCount = 110;
+    const colors = [
+      "rgba(255, 255, 255, 0.8)",
+      "rgba(28, 216, 210, 0.8)",
+      "rgba(251, 146, 60, 0.75)",
+      "rgba(168, 85, 247, 0.75)"
+    ];
 
     class Particle{
       constructor(){
@@ -20,8 +25,8 @@ export default function ParticlesBackground() {
         this.y = Math.random()*canvas.height;
         this.radius = Math.random()*2+1;
         this.color = colors[Math.floor(Math.random()*colors.length)];
-        this.speedX = (Math.random()-0.5)*0.5;
-        this.speedY = (Math.random()-0.5)*0.5;
+        this.speedX = (Math.random()-0.5)*0.6;
+        this.speedY = (Math.random()-0.5)*0.6;
       }
 
       draw(){
@@ -51,8 +56,6 @@ export default function ParticlesBackground() {
       }
     }
 
-
-
     const init = () => {
       particles = [];
       for (let i = 0; i < particleCount; i++) {
@@ -61,36 +64,35 @@ export default function ParticlesBackground() {
     };
 
     function handleResize(){
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      init()
-
+      if (!canvas) return;
+      const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : null;
+      canvas.width = (rect && rect.width) ? rect.width : window.innerWidth;
+      canvas.height = (rect && rect.height) ? rect.height : window.innerHeight;
+      init();
     }
-    handleResize()
+    handleResize();
     window.addEventListener("resize", handleResize);
 
     let animationID;
     const animate = () => {
-      // requestAnimationFrame(animate);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       particles.forEach(particle => particle.update());
-      animationID = requestAnimationFrame(animate)
+      animationID = requestAnimationFrame(animate);
     };
 
-    // init();
     animate();
 
     return ()=>{
-      cancelAnimationFrame(animationID)
-      window.removeEventListener("resize", handleResize)
-    }
+      cancelAnimationFrame(animationID);
+      window.removeEventListener("resize", handleResize);
+    };
 
   }, [])
 
   return(
     <canvas
-    ref={canvasRef}
-    className="fixed top-8 left-8 w-full h-full pointer-events-none z-0">
-    </canvas>
-  )
+      ref={canvasRef}
+      className="absolute inset-0 w-full h-full pointer-events-none z-0"
+    />
+  );
 }

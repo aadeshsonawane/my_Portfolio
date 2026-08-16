@@ -82,7 +82,7 @@ export default function Home() {
                     transition={{ duration: 0.8, delay: 0.1 }}
                     className="text-3xl sm:text-4xl lg:text-5xl font-bold mt-2 text-transparent bg-clip-text bg-gradient-to-r from-[#1cd8d2] via-[#08bf8f] to-[#302b63] drop-shadow-lg"
                   >
-                    Hello I'm
+                    Hello, I'm
                   </motion.h1>
 
                   <motion.span
