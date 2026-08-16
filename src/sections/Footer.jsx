@@ -65,8 +65,7 @@ const Footer = () => {
             </p>
           </div>
 
-          {/* Quick Links Col */}
-          <div className="md:col-span-4 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm font-medium text-gray-300">
+          <div className="md:col-span-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm font-medium text-gray-300">
             {navLinks.map((link) => (
               <a
                 key={link.name}
@@ -79,7 +78,6 @@ const Footer = () => {
             ))}
           </div>
 
-          {/* Social Icons & Back to Top Col */}
           <div className="md:col-span-3 flex flex-col items-center md:items-end gap-4">
             <div className="flex items-center gap-3 text-lg">
               {socialLinks.map((social) => (
@@ -107,7 +105,6 @@ const Footer = () => {
 
         </div>
 
-        {/* Bottom Bar */}
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400 text-center sm:text-left">
           <p>
             © {new Date().getFullYear()} <span className="text-white font-medium">Aadesh Sonawane</span>. All rights reserved.
