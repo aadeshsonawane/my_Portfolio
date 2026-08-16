@@ -5,14 +5,12 @@ import { HiSparkles } from "react-icons/hi";
 import avatar from "/Avatar.png";
 
 const About = () => {
-  // 3D Card Tilt State using Framer Motion
   const cardRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  // Smooth springs for 3D physics
   const springConfig = { damping: 25, stiffness: 200 };
   const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [15, -15]), springConfig);
   const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-15, 15]), springConfig);
@@ -60,20 +58,14 @@ const About = () => {
     >
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute -top-20 -left-20 w-[35vw] h-[35vw] max-w-[450px] max-h-[450px] rounded-full bg-gradient-to-br from-cyan-500/30 via-teal-600/20 to-transparent blur-[130px] animate-pulse"></div>
-
         <div className="absolute top-10 -right-20 w-[32vw] h-[32vw] max-w-[420px] max-h-[420px] rounded-full bg-gradient-to-bl from-purple-600/30 via-blue-600/20 to-transparent blur-[130px] animate-pulse delay-1000"></div>
-
         <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[38vw] h-[38vw] max-w-[480px] max-h-[480px] rounded-full bg-gradient-to-r from-teal-500/25 via-cyan-600/20 to-indigo-900/25 blur-[140px] animate-pulse delay-500"></div>
-
         <div className="absolute top-1/2 left-3/4 -translate-x-1/2 -translate-y-1/2 w-[38vw] h-[38vw] max-w-[480px] max-h-[480px] rounded-full bg-gradient-to-r from-purple-800/30 via-pink-600/20 to-blue-900/20 blur-[140px] animate-pulse delay-700"></div>
-
         <div className="absolute -bottom-20 -left-10 w-[30vw] h-[30vw] max-w-[400px] max-h-[400px] rounded-full bg-gradient-to-tr from-emerald-500/25 via-teal-800/20 to-transparent blur-[120px] animate-pulse delay-300"></div>
-
         <div className="absolute -bottom-24 -right-24 w-[35vw] h-[35vw] max-w-[450px] max-h-[450px] rounded-full bg-gradient-to-tl from-indigo-600/30 via-purple-700/20 to-cyan-500/15 blur-[130px] animate-pulse delay-500"></div>
       </div>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-    
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -87,7 +79,6 @@ const About = () => {
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-          
           <motion.div
             initial={{ opacity: 0, scale: 0.9, x: -30 }}
             whileInView={{ opacity: 1, scale: 1, x: 0 }}
@@ -174,10 +165,6 @@ const About = () => {
               <span className="text-lg sm:text-xl font-semibold text-gray-200">
                 Full Stack Developer
               </span>
-              {/* <span className="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> */}
-              {/* <span className="text-sm text-cyan-400 font-medium tracking-wide">
-                Available for Projects
-              </span> */}
             </div>
 
             <div className="mt-6 space-y-3.5 text-gray-300 text-base sm:text-lg leading-relaxed font-normal">
@@ -227,7 +214,7 @@ const About = () => {
               className="mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-4"
             >
               <a
-                href="#project"
+                href="#projects"
                 className="group px-7 py-3.5 rounded-full font-semibold text-white bg-gradient-to-r from-[#1cd8d2] via-[#08bf8f] to-[#302b63] hover:opacity-95 hover:scale-105 transition-all duration-300 shadow-[0_10px_25px_rgba(28,216,210,0.35)] flex items-center gap-2"
               >
                 <span>View Projects</span>
@@ -241,9 +228,7 @@ const About = () => {
                 Get in Touch
               </a>
             </motion.div>
-
           </motion.div>
-
         </div>
       </div>
     </section>

@@ -42,10 +42,3 @@ body {
 .animate-marquee-reverse:hover {
   animation-play-state: paused;
 }
-
-/* 
-@media (hover: hover) and (pointer: fine) {
-  body, button, a, input, textarea, select {
-    cursor: none !important;
-  }
-} */

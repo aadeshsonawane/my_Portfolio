@@ -20,7 +20,6 @@ export default function Home() {
   const roles = useMemo(() => ["Web Developer","MERN Stack Developer","Full Stack Developer","React Developer"],[]);
   const [index, setIndex] = useState(0);
   const [subIndex, setSubIndex] = useState(0);
-  // const [blink, setBlink] = useState(true);
   const [deleting, setDeleting] = useState(false);
   useEffect(() => {
     const currentRole = roles[index];

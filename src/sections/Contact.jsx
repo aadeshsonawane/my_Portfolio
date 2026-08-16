@@ -273,7 +273,7 @@ const Contact = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="lg:col-span-5 flex items-center justify-center relative -mt-2 lg:-mt-4"
           >
-            <div className="relative w-full max-w-[340px] sm:max-w-[420px] md:max-w-[480px] lg:max-w-[540px] xl:max-w-[580px] h-[340px] sm:h-[420px] md:h-[480px] lg:h-[500px] xl:h-[540px] flex items-center justify-center select-none">
+            <div className="relative w-full max-w-[320px] sm:max-w-[420px] md:max-w-[480px] lg:max-w-[540px] xl:max-w-[580px] h-[340px] sm:h-[420px] md:h-[480px] lg:h-[500px] xl:h-[540px] flex items-center justify-center select-none">
               <div className="absolute inset-2 rounded-full bg-gradient-to-tr from-orange-500/35 via-cyan-500/30 to-purple-600/35 blur-3xl animate-pulse"></div>
 
               <motion.img

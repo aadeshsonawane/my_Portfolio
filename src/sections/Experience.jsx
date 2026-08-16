@@ -1,210 +1,143 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { 
-  FaBriefcase, 
-  FaCalendarAlt, 
-  FaMapMarkerAlt, 
-  FaBuilding,
-  FaInfoCircle,
-  FaExternalLinkAlt
-} from "react-icons/fa";
-import { HiSparkles } from "react-icons/hi";
+import React, { useRef } from "react";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { FaRocket, FaExternalLinkAlt } from "react-icons/fa";
 
 const Experience = () => {
+  const containerRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 85,
+    damping: 20,
+    restDelta: 0.001,
+  });
+
+  const x = useTransform(smoothProgress, [0, 1], ["0%", "-35%"]);
+  const rocketX = useTransform(smoothProgress, [0, 1], ["10%", "88%"]);
+  const lineWidth = useTransform(smoothProgress, [0, 1], ["15%", "100%"]);
+
   const experiences = [
     {
       id: 1,
       role: "Full Stack Developer",
       company: "Webledger",
+      period: "2026 – Present",
+      location: "Surat, Gujarat",
       website: "https://webledger.ai/",
-      location: "Surat, Gujarath, India",
-      period: "May 2026 – Present",
-      isCurrent: true,
-      badgeText: "Currently Working",
-      aboutCompany:
-        "AI-driven SaaS platform providing intelligent accounting, financial automation, smart office management, and business productivity software solutions.",
-      techStack: [
-        "Vue.js",
-        "Anonis.js",
-        "MongoDB",
-        "Tailwind CSS",
-        "REST APIs",
-        "Git & GitHub",
-      ],
+      position: "top",
+      description:
+        "Building AI-driven SaaS platform for automated accounting, office management, and business financial workflows using modern web technologies.",
     },
     {
       id: 2,
-      role: "Web Development Intern – Full Stack",
-      company: "Scalefull Technologies LLP",
+      role: "Web Developer Intern",
+      company: "Scalefull Technologies",
+      period: "2025 – 2026",
+      location: "Pune, Maharashtra",
       website: "https://scalefull.com/",
-      location: "Wakad / Hinjewadi, Pune, India",
-      period: "Nov 2025 – May 2026 (6 Months)",
-      isCurrent: false,
-      badgeText: "6 Months Internship",
-      aboutCompany:
-        "Software development and IT consultancy firm specializing in custom web applications, scalable full-stack products, and digital business solutions.",
-      techStack: [
-        "React.js",
-        "Node.js",
-        "Express.js",
-        "MongoDB",
-        "MySQL",
-        "Sequelize ORM",
-        "Git & GitHub",
-      ],
+      position: "bottom",
+      description:
+        "Developed full-stack web applications with React and Node.js, built secure RESTful APIs, optimized database queries, and collaborated on CI/CD deployments.",
     },
   ];
 
   return (
     <section
       id="experience"
-      className="relative w-full min-h-screen py-24 px-4 sm:px-6 lg:px-12 bg-black text-white flex flex-col justify-center items-center overflow-hidden"
+      ref={containerRef}
+      className="relative h-[220vh] bg-black text-white select-none"
     >
-      {/* Background Ambient Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-gradient-to-tr from-cyan-500/15 via-purple-600/15 to-emerald-500/10 blur-[140px] rounded-full pointer-events-none -z-10" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-purple-600/10 blur-[120px] rounded-full pointer-events-none -z-10" />
-
-      {/* Section Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7 }}
-        className="text-center max-w-2xl mx-auto mb-16"
-      >
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md text-cyan-400 text-xs sm:text-sm font-medium mb-4">
-          <HiSparkles className="animate-pulse text-cyan-300" />
-          <span>Career Journey</span>
+      <div className="sticky top-0 h-screen w-full flex flex-col justify-between py-12 px-6 sm:px-12 md:px-16 overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10">
+          <div className="absolute -top-24 -left-24 w-[35vw] h-[35vw] max-w-[450px] max-h-[450px] rounded-full bg-gradient-to-br from-purple-600/35 via-indigo-700/20 to-transparent blur-[120px] animate-pulse" />
+          <div className="absolute top-8 -right-20 w-[30vw] h-[30vw] max-w-[400px] max-h-[400px] rounded-full bg-gradient-to-bl from-cyan-500/30 via-blue-800/20 to-transparent blur-[120px] animate-pulse delay-1000" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40vw] h-[40vw] max-w-[500px] max-h-[500px] rounded-full bg-gradient-to-r from-purple-800/25 via-blue-800/20 to-indigo-900/25 blur-[140px] animate-pulse delay-500" />
+          <div className="absolute -bottom-20 -left-10 w-[30vw] h-[30vw] max-w-[400px] max-h-[400px] rounded-full bg-gradient-to-tr from-teal-500/30 via-blue-800/20 to-transparent blur-[120px] animate-pulse delay-700" />
+          <div className="absolute -bottom-20 -right-10 w-[35vw] h-[35vw] max-w-[450px] max-h-[450px] rounded-full bg-gradient-to-tl from-purple-700/35 via-indigo-800/20 to-cyan-500/20 blur-[130px] animate-pulse delay-300" />
         </div>
-        <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-          Work <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-purple-500 bg-clip-text text-transparent">Experience</span>
-        </h2>
-        <p className="mt-4 text-gray-400 text-sm sm:text-base">
-          Companies I have worked with and their core domains.
-        </p>
-      </motion.div>
 
-      {/* Timeline Container */}
-      <div className="w-full max-w-4xl mx-auto relative">
-        {/* Connected Vertical Timeline Line */}
-        <div className="absolute left-4 sm:left-8 top-6 bottom-6 w-0.5 sm:w-1 bg-gradient-to-b from-cyan-400 via-purple-500 to-emerald-500/30 rounded-full" />
+        <div className="text-center max-w-2xl mx-auto relative z-10">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-2">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#1cd8d2] via-[#08bf8f] to-[#302b63] drop-shadow-md">
+              Work Experience
+            </span>
+          </h2>
+          <p className="mt-2 text-gray-400 text-xs sm:text-sm max-w-xl mx-auto">
+            My professional career journey, roles, and company milestones.
+          </p>
+        </div>
 
-        <div className="space-y-8 sm:space-y-12">
-          {experiences.map((exp, index) => (
-            <motion.div
-              key={exp.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: index * 0.2 }}
-              className="relative flex items-start gap-6 sm:gap-10 group"
-            >
-              {/* Timeline Node Dot */}
-              <div className="relative z-10 flex-shrink-0 mt-2 sm:mt-1">
+        <div className="relative w-full my-auto flex items-center">
+          <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[2px] bg-white/20 w-[160vw]" />
+
+          <motion.div
+            style={{ width: lineWidth }}
+            className="absolute left-0 top-1/2 -translate-y-1/2 h-[2px] bg-white shadow-[0_0_12px_rgba(255,255,255,0.8)] z-10"
+          />
+
+          <motion.div
+            style={{ left: rocketX }}
+            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-30 pointer-events-none"
+          >
+            <div className="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center shadow-[0_0_15px_rgba(255,255,255,0.9)]">
+              <FaRocket className="text-xs rotate-45" />
+            </div>
+          </motion.div>
+
+          <motion.div
+            style={{ x }}
+            className="flex gap-20 sm:gap-32 items-center pl-12 sm:pl-24 pr-[25vw] relative z-20"
+          >
+            {experiences.map((exp) => {
+              const isTop = exp.position === "top";
+
+              return (
                 <div
-                  className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center border-2 transition-all duration-300 ${
-                    exp.isCurrent
-                      ? "bg-[#0b1329] border-emerald-400 shadow-[0_0_20px_rgba(52,211,153,0.6)]"
-                      : "bg-[#0b1329] border-cyan-400/60 group-hover:border-cyan-300 shadow-[0_0_15px_rgba(28,216,210,0.3)]"
+                  key={exp.id}
+                  className={`relative flex flex-col items-center flex-shrink-0 w-[300px] sm:w-[360px] md:w-[390px] ${
+                    isTop ? "-translate-y-24 sm:-translate-y-28" : "translate-y-24 sm:translate-y-28"
                   }`}
                 >
-                  {exp.isCurrent ? (
-                    <span className="relative flex h-3 w-3 sm:h-3.5 sm:w-3.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-3 w-3 sm:h-3.5 sm:w-3.5 bg-emerald-500"></span>
-                    </span>
-                  ) : (
-                    <FaBuilding className="text-cyan-400 text-xs sm:text-sm" />
-                  )}
-                </div>
-              </div>
+                  <div
+                    className={`absolute left-1/2 -translate-x-1/2 z-20 w-4 h-4 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)] ${
+                      isTop ? "-bottom-24 sm:-bottom-28 translate-y-1/2" : "-top-24 sm:-top-28 -translate-y-1/2"
+                    }`}
+                  />
 
-              {/* Card Container */}
-              <div className="flex-1 rounded-3xl p-1 bg-gradient-to-b from-white/15 via-white/5 to-white/0 backdrop-blur-xl border border-white/10 hover:border-cyan-500/40 transition-all duration-500 shadow-2xl hover:shadow-[0_20px_45px_rgba(28,216,210,0.12)] hover:-translate-y-1">
-                <div className="rounded-[22px] bg-gradient-to-b from-[#0e1322]/95 to-[#070a13]/95 p-6 sm:p-8">
-                  {/* Header: Role & Company */}
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-5 mb-5">
-                    <div>
-                      <div className="flex items-center gap-3 mb-1.5 flex-wrap">
-                        <h3 className="text-lg sm:text-2xl font-bold text-white group-hover:text-cyan-300 transition-colors">
-                          {exp.role}
-                        </h3>
-                        {exp.isCurrent ? (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-semibold">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping inline-block" />
-                            {exp.badgeText}
-                          </span>
-                        ) : (
-                          <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-medium">
-                            {exp.badgeText}
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="flex items-center gap-3">
-                        <div className="flex items-center gap-2 text-cyan-400 font-semibold text-sm sm:text-base">
-                          <FaBriefcase className="text-sm" />
-                          <span>{exp.company}</span>
-                        </div>
-                        {exp.website && exp.website !== "#" && (
-                          <a
-                            href={exp.website}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs text-gray-400 hover:text-cyan-300 transition-colors px-2 py-0.5 rounded-md bg-white/5 border border-white/10"
-                            title={`Visit ${exp.company}`}
-                          >
-                            <span>Website</span>
-                            <FaExternalLinkAlt className="text-[10px]" />
-                          </a>
-                        )}
-                      </div>
+                  <div className="w-full rounded-2xl bg-[#0c1322] border border-white/10 p-6 shadow-2xl transition-all duration-300 hover:border-white/25 hover:-translate-y-1">
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="text-lg sm:text-xl font-bold text-white">
+                        {exp.role}
+                      </h3>
+                      {exp.website && (
+                        <a
+                          href={exp.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-gray-400 hover:text-white transition-colors p-1"
+                          title={`Visit ${exp.company}`}
+                        >
+                          <FaExternalLinkAlt className="text-xs" />
+                        </a>
+                      )}
                     </div>
 
-                    {/* Period & Location */}
-                    <div className="flex flex-col sm:items-start md:items-end gap-1 text-xs sm:text-sm text-gray-400">
-                      <div className="flex items-center gap-2 font-medium">
-                        <FaCalendarAlt className={exp.isCurrent ? "text-emerald-400" : "text-cyan-400"} />
-                        <span className={exp.isCurrent ? "text-emerald-300 font-semibold" : "text-gray-300"}>
-                          {exp.period}
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <FaMapMarkerAlt className="text-purple-400" />
-                        <span>{exp.location}</span>
-                      </div>
-                    </div>
-                  </div>
+                    <p className="text-xs sm:text-sm text-gray-400 mt-1 font-medium">
+                      {exp.company} | {exp.period}
+                    </p>
 
-                  {/* What Company Does (Company Overview) */}
-                  <div className="mb-6 p-4 rounded-xl bg-white/[0.03] border border-white/5">
-                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-300 mb-2">
-                      <FaInfoCircle className="text-sm" /> About Company & Domain
-                    </div>
-                    <p className="text-gray-300 text-xs sm:text-sm leading-relaxed">
-                      {exp.aboutCompany}
+                    <p className="text-xs sm:text-sm text-gray-300 mt-3.5 leading-relaxed">
+                      {exp.description}
                     </p>
                   </div>
-
-                  <div>
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-2.5">
-                      Core Stack & Technologies
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {exp.techStack.map((tech, sIdx) => (
-                        <span
-                          key={sIdx}
-                          className="px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-lg bg-white/[0.05] border border-white/10 text-gray-300 group-hover:border-cyan-500/20 group-hover:text-cyan-200 transition-colors"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              );
+            })}
+          </motion.div>
         </div>
       </div>
     </section>
