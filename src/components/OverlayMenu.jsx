@@ -31,7 +31,7 @@ export default function OverlayMenu ({isOpen , onClose}) {
                         animate={{opacity:1, y:0}}
                         transition={{delay:index*0.1}}
                         >
-                          <a href={`#${item.toLowerCase()}`} onClick={onClose} className="text-4xl text-white hover:text-purple-100 transition-colors duration-300 hover:scale-110 font-semibold">{item}</a>
+                          <a href={`${item.toLowerCase()}`} onClick={onClose} className="text-4xl text-white hover:text-purple-100 transition-colors duration-300 hover:scale-110 font-semibold">{item}</a>
                         </motion.li>
                       ))}
 

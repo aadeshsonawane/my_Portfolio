@@ -144,7 +144,6 @@ const CustomeCurser = () => {
         }`}
         style={{ willChange: "transform" }}
       >
-        {/* Glow halo behind rocket */}
         <div
           className={`absolute -inset-2 rounded-full blur-md transition-all duration-300 ${
             isHovered
@@ -153,7 +152,6 @@ const CustomeCurser = () => {
           }`}
         />
 
-        {/* Futuristic Space Rocket SVG */}
         <svg
           width="36"
           height="36"
@@ -162,14 +160,12 @@ const CustomeCurser = () => {
           xmlns="http://www.w3.org/2000/svg"
           className="relative drop-shadow-[0_4px_12px_rgba(28,216,210,0.6)]"
         >
-          {/* Jet Thruster Flame (Orange/Yellow/Cyan gradient) */}
           <path
             d="M18 28 C16 33, 17 35, 18 36 C19 35, 20 33, 18 28 Z"
             fill="url(#flameGradient)"
             className="animate-pulse"
           />
 
-          {/* Rocket Left Wing */}
           <path
             d="M13 21 L7 25 C6.5 25.5 7.5 27 8.5 26.5 L13 24 Z"
             fill="#08bf8f"
@@ -177,7 +173,6 @@ const CustomeCurser = () => {
             strokeWidth="0.8"
           />
 
-          {/* Rocket Right Wing */}
           <path
             d="M23 21 L29 25 C29.5 25.5 28.5 27 27.5 26.5 L23 24 Z"
             fill="#08bf8f"
@@ -185,7 +180,6 @@ const CustomeCurser = () => {
             strokeWidth="0.8"
           />
 
-          {/* Rocket Main Hull / Body */}
           <path
             d="M18 2 C13 9 13 22 14 26 L22 26 C23 22 23 9 18 2 Z"
             fill="url(#hullGradient)"
@@ -193,7 +187,6 @@ const CustomeCurser = () => {
             strokeWidth="1.2"
           />
 
-          {/* Rocket Cockpit Window (Glowing Cyan Glass) */}
           <circle
             cx="18"
             cy="12"
@@ -204,14 +197,12 @@ const CustomeCurser = () => {
             className="shadow-sm"
           />
 
-          {/* Speed Accent Stripe */}
           <path
             d="M16.5 19 L19.5 19 L18.5 23 L17.5 23 Z"
             fill="#00bf8f"
             opacity="0.9"
           />
 
-          {/* SVG Gradients */}
           <defs>
             <linearGradient id="hullGradient" x1="13" y1="2" x2="23" y2="26" gradientUnits="userSpaceOnUse">
               <stop stopColor="#ffffff" />

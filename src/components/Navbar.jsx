@@ -13,7 +13,7 @@ const LastScrollY = useRef(0);
 const TimerId = useRef(null)
 
 useEffect(() => {
-  const homeSection = document.querySelector("#home");
+  const homeSection = document.querySelector("home");
   const observer = new IntersectionObserver(([entry]) => {
     
     if (entry.isIntersecting){
@@ -83,7 +83,7 @@ useEffect(() => {
         </div>
 
         <div className="hidden lg:block">
-          <a href="#contact"
+          <a href="contact"
           className="bg-gradient-to-r from-purple-500 via-blue-500 to-pink-500 text-white  px-6 py-2 border border-purple-500 rounded-full ">
             Reach Out
           </a>
